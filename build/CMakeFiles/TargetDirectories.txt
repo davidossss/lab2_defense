@@ -1,0 +1,3 @@
+/home/david/lab2_defense/build/CMakeFiles/security.dir
+/home/david/lab2_defense/build/CMakeFiles/edit_cache.dir
+/home/david/lab2_defense/build/CMakeFiles/rebuild_cache.dir

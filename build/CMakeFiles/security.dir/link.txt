@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/security.dir/link.d CMakeFiles/security.dir/main.cpp.o -o security
