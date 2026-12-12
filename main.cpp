@@ -12,9 +12,9 @@ bool negative(const Something& num) {
 
 void good_bits(Something& num) {
     if (negative(num)) {
-        num.bytes[131] |= 0b11110000;
+        num.bytes[131] |= 0b11100000;
     } else {
-        num.bytes[131] &= 0b00001111;
+        num.bytes[131] &= 0b00011111;
     }
 }
 
@@ -37,12 +37,43 @@ void drop(Something& num, size_t bit) {
         return;
     }
 
-    for (size_t i = 0; i < bit; ++i) {
-        set_bit(num, i, get_bit(num, i + 1));
-    }
+    if (bit > 0) {
+        bool found_zero = false;
+        size_t right_zero = 0;
+        for (size_t i = bit - 1; ; --i) {
+            if (!get_bit(num, i)) {
+                right_zero = i;
+                found_zero = true;
+                break;
+            }
+            if (i == 0) {
+                break;
+            }
+        }
 
-    for (size_t i = 1052; i > bit; --i) {
-        set_bit(num, i, get_bit(num, i - 1));
+        if (found_zero) {
+            for (size_t i = right_zero; i < bit - 1; ++i) {
+                set_bit(num, i, get_bit(num, i + 1));
+            }
+            set_bit(num, bit - 1, false);
+        }
+    }
+    if (bit < 1052) {
+        bool found_zero = false;
+        size_t left_zero = 1052;
+        for (size_t i = bit + 1; i <= 1052; ++i) {
+            if (!get_bit(num, i)) {
+                found_zero = true;
+                left_zero = i;
+                break;
+            }
+        }
+        if (found_zero) {
+            for (size_t i = left_zero; i > bit + 1; --i) {
+                set_bit(num, i, get_bit(num, i - 1));
+            }
+            set_bit(num, bit + 1, false);
+        }
     }
 
     set_bit(num, bit, true);
