@@ -2,26 +2,35 @@
 #include <cstdint>
 #include <cstddef>
 
+const size_t BYTE_COUNT = 132;
+const size_t BITS_PER_BYTE = 8;
+const size_t BIT_COUNT = BYTE_COUNT * BITS_PER_BYTE;
+const size_t MAX_BIT_INDEX = BIT_COUNT - 1;
+
 struct Something {
-    uint8_t bytes[132];
+    uint8_t bytes[BYTE_COUNT];
 };
 
 bool get_bit(const Something& num, size_t bit) {
-    size_t byte_index = bit / 8;
-    size_t bit_index = bit % 8;
+    size_t byte_index = bit / BITS_PER_BYTE;
+    size_t bit_index = bit % BITS_PER_BYTE;
+
     return num.bytes[byte_index] >> bit_index & 1;
 }
 
 void set_bit(Something& num, size_t bit, bool value) {
+    size_t byte_index = bit / BITS_PER_BYTE;
+    size_t bit_index = bit % BITS_PER_BYTE;
+
     if (value) {
-        num.bytes[bit / 8] |= (1 << (bit % 8));
+        num.bytes[byte_index] |= (1 << bit_index);
     } else {
-        num.bytes[bit / 8] &= ~(1 << (bit % 8)); 
+        num.bytes[byte_index] &= ~(1 << bit_index); 
     }
 }
 
 void drop(Something& num, size_t bit) {
-    if (bit >= 1053) {
+    if (bit >= BIT_COUNT) {
         return;
     }
 
@@ -46,10 +55,10 @@ void drop(Something& num, size_t bit) {
             set_bit(num, bit - 1, false);
         }
     }
-    if (bit < 1052) {
+    if (bit < MAX_BIT_INDEX) {
         bool found_zero = false;
-        size_t left_zero = 1052;
-        for (size_t i = bit + 1; i <= 1052; ++i) {
+        size_t left_zero = MAX_BIT_INDEX;
+        for (size_t i = bit + 1; i <= MAX_BIT_INDEX; ++i) {
             if (!get_bit(num, i)) {
                 found_zero = true;
                 left_zero = i;
