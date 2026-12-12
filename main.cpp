@@ -6,18 +6,6 @@ struct Something {
     uint8_t bytes[132];
 };
 
-bool negative(const Something& num) {
-    return (num.bytes[131] >> 4) & 1;
-}
-
-void good_bits(Something& num) {
-    if (negative(num)) {
-        num.bytes[131] |= 0b11100000;
-    } else {
-        num.bytes[131] &= 0b00011111;
-    }
-}
-
 bool get_bit(const Something& num, size_t bit) {
     size_t byte_index = bit / 8;
     size_t bit_index = bit % 8;
@@ -77,7 +65,6 @@ void drop(Something& num, size_t bit) {
     }
 
     set_bit(num, bit, true);
-    good_bits(num);
 }
 
 void print_bits(const Something& num, size_t cnt) {
@@ -98,8 +85,6 @@ int main() {
             set_bit(test, i, true);
         }
     }
-
-    good_bits(test);
 
     print_bits(test, 9);
     drop(test, 4);
